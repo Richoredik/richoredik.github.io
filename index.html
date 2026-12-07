@@ -258,16 +258,16 @@
     } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
     import { getDatabase, ref, push, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 
-    // === ВАША БАЗА (college-6310c) ===
+    // === ВАШ НОВЫЙ КОНФИГ (planning-with-ai-513dc) ===
     const firebaseConfig = {
-        apiKey: "AIzaSyBxPdG50W4MM50znuNXeN2GZmKchn6cRn4",
-        authDomain: "college-6310c.firebaseapp.com",
-        databaseURL: "https://college-6310c-default-rtdb.firebaseio.com",
-        projectId: "college-6310c",
-        storageBucket: "college-6310c.firebasestorage.app",
-        messagingSenderId: "25474168630",
-        appId: "1:25474168630:web:968c7e83aeee3bb389a597",
-        measurementId: "G-Z50WP322MK"
+        apiKey: "AIzaSyCsUXVS75BPrKnxSguiZoGs0NIhPGY9WOo",
+        authDomain: "planning-with-ai-513dc.firebaseapp.com",
+        // Обязательно добавляем URL базы данных, иначе она не подключится
+        databaseURL: "https://planning-with-ai-513dc-default-rtdb.firebaseio.com",
+        projectId: "planning-with-ai-513dc",
+        storageBucket: "planning-with-ai-513dc.firebasestorage.app",
+        messagingSenderId: "498049262142",
+        appId: "1:498049262142:web:47164b6538522edc16e76f"
     };
 
     const app = initializeApp(firebaseConfig);
