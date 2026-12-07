@@ -44,15 +44,13 @@
             max-width: 520px;
         }
 
-        h2 { margin-top: 0; margin-bottom: 8px; font-size: 24px; text-align: center; }
-        .subtitle {
-            text-align: center; color: var(--text-muted);
-            font-size: 14px; margin: 0 0 24px;
-        }
+        h2 { margin-top: 0; margin-bottom: 24px; font-size: 24px; text-align: center; }
         h3 { font-size: 17px; margin: 0 0 14px; }
 
-        .field { margin-bottom: 12px; text-align: left; }
-        .field input {
+        #login-section { text-align: center; }
+
+        .input-group { margin-bottom: 12px; text-align: left; }
+        .input-group input {
             width: 100%;
             padding: 12px;
             border: 1px solid var(--input-border);
@@ -61,7 +59,7 @@
             outline: none;
             transition: border-color 0.2s, box-shadow 0.2s;
         }
-        .field input:focus {
+        .input-group input:focus {
             border-color: var(--primary);
             box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
         }
@@ -69,8 +67,7 @@
 
         .btn {
             display: flex; align-items: center; justify-content: center;
-            gap: 8px;
-            width: 100%; padding: 12px;
+            width: 100%; padding: 12px; margin-bottom: 12px;
             border: none; border-radius: 8px;
             font-size: 16px; font-weight: 500; color: white;
             cursor: pointer; transition: background-color 0.2s, transform 0.1s;
@@ -78,40 +75,31 @@
         .btn:active { transform: scale(0.98); }
         .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
-        .btn-github { background-color: var(--github); margin-bottom: 10px; }
+        .btn-github { background-color: var(--github); }
         .btn-github:hover:not(:disabled) { background-color: var(--github-hover); }
-
-        .btn-google {
-            background-color: #ffffff;
-            color: #1f2937;
-            border: 1px solid var(--input-border);
-        }
-        .btn-google:hover:not(:disabled) { background-color: #f3f4f6; }
-
-        .btn-email { background-color: var(--success); margin-bottom: 10px; }
+        .btn-google { background-color: var(--primary); }
+        .btn-google:hover:not(:disabled) { background-color: var(--primary-hover); }
+        .btn-email { background-color: var(--success); }
         .btn-email:hover:not(:disabled) { background-color: var(--success-hover); }
-
         .btn-outline {
             background-color: transparent;
             border: 2px solid var(--primary);
             color: var(--primary);
+            margin-top: -5px;
         }
         .btn-outline:hover:not(:disabled) { background-color: var(--primary); color: white; }
-
-        .btn-logout { background-color: var(--danger); margin-top: 4px; }
+        .btn-logout { background-color: var(--danger); margin-top: 4px; margin-bottom: 0; }
         .btn-logout:hover { background-color: var(--danger-hover); }
 
-        .section-label {
-            display: flex; align-items: center;
-            font-size: 13px; color: var(--text-muted);
-            margin: 22px 0 10px;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
+        .divider {
+            display: flex; align-items: center; text-align: center;
+            margin: 20px 0; color: var(--text-muted); font-size: 14px;
         }
-        .section-label::after {
-            content: ''; flex: 1; margin-left: 10px;
-            border-bottom: 1px solid var(--input-border);
+        .divider::before, .divider::after {
+            content: ''; flex: 1; border-bottom: 1px solid var(--input-border);
         }
+        .divider::before { margin-right: 10px; }
+        .divider::after { margin-left: 10px; }
 
         #profile-section {
             display: none; flex-direction: column; align-items: center;
@@ -136,7 +124,7 @@
             font-size: 13px; color: var(--text-muted); font-weight: 500;
         }
 
-        .list-title { font-size: 17px; margin: 22px 0 12px; }
+        .list-title { font-size: 17px; margin: 20px 0 12px; }
         #student-display { display: grid; gap: 10px; }
         .student {
             background: #f9fafb;
@@ -174,37 +162,22 @@
     <!-- ВХОД -->
     <div id="login-section">
         <h2>Вход на сайт</h2>
-        <p class="subtitle">Войдите, чтобы просматривать и добавлять студентов</p>
 
-        <!-- Email -->
-        <div class="section-label">Почта и пароль</div>
-        <div class="field">
+        <div class="input-group">
             <input type="email" id="emailInput" placeholder="Email" autocomplete="email">
         </div>
-        <div class="field">
+        <div class="input-group">
             <input type="password" id="passwordInput" placeholder="Пароль" autocomplete="current-password">
             <span class="password-hint">Мин. 8 символов, заглавные, строчные и спецсимволы.</span>
         </div>
+
         <button id="emailLoginBtn" class="btn btn-email">Войти по почте</button>
         <button id="emailRegisterBtn" class="btn btn-outline">Зарегистрироваться</button>
 
-        <!-- Соцвход -->
-        <div class="section-label">Быстрый вход</div>
-        <button id="githubBtn" class="btn btn-github">
-            <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
-            </svg>
-            Войти через GitHub
-        </button>
-        <button id="googleBtn" class="btn btn-google">
-            <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
-                <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/>
-                <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>
-                <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/>
-                <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/>
-            </svg>
-            Войти через Google
-        </button>
+        <div class="divider">или</div>
+
+        <button id="githubBtn" class="btn btn-github">Войти через GitHub</button>
+        <button id="googleBtn" class="btn btn-google">Войти через Google</button>
     </div>
 
     <!-- ПРОФИЛЬ -->
@@ -233,7 +206,6 @@
     </form>
 
     <!-- СПИСОК -->
-    <div class="list-title" id="list-title" style="display:none;">Список студентов</div>
     <div id="student-display">
         <div class="empty">Войдите, чтобы увидеть список студентов.</div>
     </div>
@@ -290,7 +262,6 @@
     const passwordInput = document.getElementById('passwordInput');
     const emailLoginBtn = document.getElementById('emailLoginBtn');
     const emailRegisterBtn = document.getElementById('emailRegisterBtn');
-    const listTitle = document.getElementById('list-title');
 
     const studentForm = document.getElementById('student-form');
     const studentDisplay = document.getElementById('student-display');
@@ -355,12 +326,9 @@
             try { await user.reload(); } catch (_) {}
             const currentUser = auth.currentUser || user;
 
-            console.log('[auth] вошёл:', currentUser.uid, currentUser.email);
-
             loginSection.style.display = 'none';
             profileSection.style.display = 'flex';
             studentForm.style.display = 'block';
-            listTitle.style.display = 'block';
 
             userName.textContent = getDisplayLabel(currentUser);
             userEmail.textContent = currentUser.email || '';
@@ -370,11 +338,8 @@
             hideMessages();
 
             if (unsubscribe) unsubscribe();
-            console.log('[db] подписываюсь на', studentsRef.toString());
             unsubscribe = onValue(studentsRef, (snapshot) => {
                 const data = snapshot.val();
-                console.log('[db] snapshot:', data);
-
                 if (!data) {
                     studentDisplay.innerHTML = '<div class="empty">Студентов пока нет. Добавьте первого.</div>';
                     return;
@@ -393,20 +358,18 @@
                     </div>
                 `).join('');
             }, (err) => {
-                console.error('[db] ошибка чтения:', err);
+                // Ошибка чтения — почти всегда правило безопасности
                 studentDisplay.innerHTML = `
                     <div class="empty">
-                        Ошибка чтения данных: <b>${escapeHtml(err.message)}</b><br>
-                        Проверьте Realtime Database → Rules. Должно быть разрешено чтение
-                        авторизованным: <code>".read": "auth != null"</code>.
+                        Ошибка чтения данных: ${escapeHtml(err.message)}<br>
+                        Проверьте Realtime Database → Rules: доступ должен быть разрешён
+                        (например, <code>".read": "auth != null"</code>).
                     </div>`;
             });
         } else {
-            console.log('[auth] пользователь вышел');
             profileSection.style.display = 'none';
             loginSection.style.display = 'block';
             studentForm.style.display = 'none';
-            listTitle.style.display = 'none';
             studentDisplay.innerHTML = '<div class="empty">Войдите, чтобы увидеть список студентов.</div>';
             hideMessages();
             emailInput.value = '';
@@ -504,29 +467,16 @@
         const name = document.getElementById('name').value.trim();
         const major = document.getElementById('major').value.trim();
         const gradYear = Number(document.getElementById('gradYear').value);
-
-        if (!name || !major || !gradYear) {
-            showError("Заполните все поля (имя, специальность, год).");
-            return;
-        }
-
-        if (!auth.currentUser) {
-            showError("Вы не авторизованы. Войдите заново.");
-            return;
-        }
+        if (!name || !major || !gradYear) return;
 
         hideMessages(); setLoading(true);
         try {
-            console.log('[db] пишу в', studentsRef.toString());
             const newStudentRef = push(studentsRef);
-            console.log('[db] ключ:', newStudentRef.key);
             await set(newStudentRef, { name, major, gradYear });
-            console.log('[db] запись успешна');
             studentForm.reset();
             showSuccess("Студент добавлен!");
         } catch (error) {
-            console.error('[db] ошибка записи:', error);
-            showError(`Не удалось сохранить: ${error.message}`);
+            showError("Не удалось сохранить: " + error.message);
         } finally {
             setLoading(false);
         }
