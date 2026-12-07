@@ -136,7 +136,7 @@
             font-size: 13px; color: var(--text-muted); font-weight: 500;
         }
 
-        .list-title { font-size: 17px; margin: 22px 0 12px; display: none; }
+        .list-title { font-size: 17px; margin: 22px 0 12px; }
         #student-display { display: grid; gap: 10px; }
         .student {
             background: #f9fafb;
@@ -166,13 +166,6 @@
             animation: spin 1s linear infinite; display: none; margin: 10px auto;
         }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-
-        code {
-            background: #f3f4f6;
-            padding: 1px 5px;
-            border-radius: 4px;
-            font-size: 13px;
-        }
     </style>
 </head>
 <body>
@@ -183,6 +176,7 @@
         <h2>Вход на сайт</h2>
         <p class="subtitle">Войдите, чтобы просматривать и добавлять студентов</p>
 
+        <!-- Email -->
         <div class="section-label">Почта и пароль</div>
         <div class="field">
             <input type="email" id="emailInput" placeholder="Email" autocomplete="email">
@@ -194,6 +188,7 @@
         <button id="emailLoginBtn" class="btn btn-email">Войти по почте</button>
         <button id="emailRegisterBtn" class="btn btn-outline">Зарегистрироваться</button>
 
+        <!-- Соцвход -->
         <div class="section-label">Быстрый вход</div>
         <button id="githubBtn" class="btn btn-github">
             <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
@@ -238,7 +233,7 @@
     </form>
 
     <!-- СПИСОК -->
-    <div class="list-title" id="list-title">Список студентов</div>
+    <div class="list-title" id="list-title" style="display:none;">Список студентов</div>
     <div id="student-display">
         <div class="empty">Войдите, чтобы увидеть список студентов.</div>
     </div>
@@ -375,7 +370,7 @@
             hideMessages();
 
             if (unsubscribe) unsubscribe();
-            console.log('[db] подписка на', studentsRef.toString());
+            console.log('[db] подписываюсь на', studentsRef.toString());
             unsubscribe = onValue(studentsRef, (snapshot) => {
                 const data = snapshot.val();
                 console.log('[db] snapshot:', data);
@@ -402,8 +397,8 @@
                 studentDisplay.innerHTML = `
                     <div class="empty">
                         Ошибка чтения данных: <b>${escapeHtml(err.message)}</b><br>
-                        Откройте Firebase Console → Realtime Database → Rules и разрешите чтение авторизованным:<br>
-                        <code>{ "rules": { "students": { ".read": "auth != null", ".write": "auth != null" } } }</code>
+                        Проверьте Realtime Database → Rules. Должно быть разрешено чтение
+                        авторизованным: <code>".read": "auth != null"</code>.
                     </div>`;
             });
         } else {
@@ -435,7 +430,6 @@
                 if (error.code === 'auth/invalid-credential') msg += "Неверный email или пароль.";
                 else if (error.code === 'auth/user-not-found') msg += "Пользователь не найден.";
                 else if (error.code === 'auth/wrong-password') msg += "Неверный пароль.";
-                else if (error.code === 'auth/operation-not-allowed') msg += "Вход по email выключен в Firebase (Authentication → Sign-in method).";
                 else msg += error.message;
                 showError(msg);
             })
@@ -456,7 +450,6 @@
                 let msg = "Ошибка регистрации: ";
                 if (error.code === 'auth/email-already-in-use') msg += "Этот email уже занят.";
                 else if (error.code === 'auth/weak-password') msg += "Слишком слабый пароль.";
-                else if (error.code === 'auth/operation-not-allowed') msg += "Вход по email выключен в Firebase.";
                 else msg += error.message;
                 showError(msg);
             })
@@ -474,14 +467,7 @@
                         .catch((error) => showError("Ошибка при связывании: " + error.message));
                 }
             })
-            .catch((error) => {
-                let msg = "Ошибка входа: ";
-                if (error.code === 'auth/operation-not-allowed') msg += "Google-вход выключен в Firebase.";
-                else if (error.code === 'auth/unauthorized-domain') msg += "Домен не добавлен в Authorized domains.";
-                else if (error.code === 'auth/popup-blocked') msg += "Браузер заблокировал попап — разрешите окна.";
-                else msg += error.message;
-                showError(msg);
-            })
+            .catch((error) => showError("Ошибка входа: " + error.message))
             .finally(() => setLoading(false));
     });
 
@@ -497,15 +483,12 @@
                 }
             })
             .catch((error) => {
-                let msg = "Ошибка входа: ";
                 if (error.code === 'auth/account-exists-with-different-credential') {
                     pendingCredential = GithubAuthProvider.credentialFromError(error);
-                    msg = `Email ${error.customData.email} уже используется. Нажмите "Войти через Google", чтобы связать.`;
-                } else if (error.code === 'auth/operation-not-allowed') msg += "GitHub-вход выключен в Firebase.";
-                else if (error.code === 'auth/unauthorized-domain') msg += "Домен не добавлен в Authorized domains.";
-                else if (error.code === 'auth/popup-blocked') msg += "Браузер заблокировал попап — разрешите окна.";
-                else msg += error.message;
-                showError(msg);
+                    showError(`Email ${error.customData.email} уже используется. Нажмите "Войти через Google", чтобы связать.`);
+                } else {
+                    showError("Ошибка входа: " + error.message);
+                }
             })
             .finally(() => setLoading(false));
     });
@@ -526,6 +509,7 @@
             showError("Заполните все поля (имя, специальность, год).");
             return;
         }
+
         if (!auth.currentUser) {
             showError("Вы не авторизованы. Войдите заново.");
             return;
@@ -535,20 +519,14 @@
         try {
             console.log('[db] пишу в', studentsRef.toString());
             const newStudentRef = push(studentsRef);
-            console.log('[db] новый ключ:', newStudentRef.key);
+            console.log('[db] ключ:', newStudentRef.key);
             await set(newStudentRef, { name, major, gradYear });
             console.log('[db] запись успешна');
             studentForm.reset();
             showSuccess("Студент добавлен!");
         } catch (error) {
             console.error('[db] ошибка записи:', error);
-            let msg = "Не удалось сохранить: ";
-            if (error.code === 'PERMISSION_DENIED' || /permission/i.test(error.message)) {
-                msg += "нет прав на запись. Проверьте Realtime Database → Rules (нужно \".write\": \"auth != null\").";
-            } else {
-                msg += error.message;
-            }
-            showError(msg);
+            showError(`Не удалось сохранить: ${error.message}`);
         } finally {
             setLoading(false);
         }
