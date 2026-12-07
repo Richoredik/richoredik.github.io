@@ -2,30 +2,179 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Студенты</title>
   <style>
-    body { font-family: sans-serif; max-width: 700px; margin: 20px auto; }
-    form { display: none; flex-direction: column; gap: 8px; margin-bottom: 20px; }
-    label { font-size: 14px; }
-    input, button { padding: 8px; font-size: 14px; }
-    button { cursor: pointer; }
-    .student { padding: 8px 0; }
-    hr { border: none; border-top: 1px solid #ddd; }
-    #auth-box { margin-bottom: 20px; padding: 10px; background: #f0f0f0; border-radius: 5px; }
-    #auth-box button { margin-right: 6px; }
-    #email-auth { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
-    #email-auth .row { display: flex; gap: 6px; }
-    #email-auth input { flex: 1; }
-    #error-box { color: #b00020; font-size: 14px; margin-top: 6px; }
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #1f2430;
+      --muted: #6b7280;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --border: #e5e7eb;
+      --danger: #b00020;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(17, 24, 39, .08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 24px 16px 64px;
+    }
+
+    .container { max-width: 760px; margin: 0 auto; }
+
+    h1 {
+      font-size: 24px;
+      margin: 0 0 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    /* --- Авторизация --- */
+    #auth-box .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button {
+      font: inherit;
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: var(--accent);
+      color: #fff;
+      cursor: pointer;
+      transition: background .15s, transform .05s, box-shadow .15s;
+    }
+    button:hover { background: var(--accent-hover); }
+    button:active { transform: translateY(1px); }
+    button.secondary {
+      background: #fff;
+      color: var(--text);
+      border-color: var(--border);
+    }
+    button.secondary:hover { background: #f3f4f6; }
+    button:disabled { opacity: .6; cursor: not-allowed; }
+
+    #email-auth {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    #email-auth .row input { flex: 1 1 160px; }
+
+    input {
+      font: inherit;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      width: 100%;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, .15);
+    }
+
+    #error-box { color: var(--danger); font-size: 14px; margin-top: 8px; min-height: 1em; }
+
+    #user-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #eef2ff;
+      color: #3730a3;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    #user-badge .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #22c55e;
+      flex: 0 0 auto;
+    }
+
+    /* --- Форма --- */
+    #student-form { display: none; }
+    #student-form h2 { font-size: 16px; margin: 0 0 12px; }
+    #student-form .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 560px) {
+      #student-form .grid { grid-template-columns: 1fr; }
+    }
+    #student-form label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    #student-form .actions { margin-top: 14px; }
+
+    /* --- Список --- */
+    #student-display { display: grid; gap: 10px; }
+    .student {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: grid;
+      gap: 4px;
+    }
+    .student .name {
+      font-weight: 600;
+      font-size: 16px;
+    }
+    .student .meta {
+      font-size: 14px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .empty {
+      color: var(--muted);
+      font-size: 14px;
+      padding: 8px 2px;
+    }
   </style>
 </head>
 <body>
+<div class="container">
+  <h1>Студенты</h1>
 
   <!-- БЛОК АВТОРИЗАЦИИ -->
-  <div id="auth-box">
+  <div id="auth-box" class="card">
     <div id="logged-out">
-      <button id="login-google">Войти через Google</button>
-      <button id="login-github">Войти через GitHub</button>
+      <div class="row">
+        <button id="login-google">Войти через Google</button>
+        <button id="login-github" class="secondary">Войти через GitHub</button>
+      </div>
 
       <div id="email-auth">
         <div class="row">
@@ -34,35 +183,43 @@
         </div>
         <div class="row">
           <button id="login-email">Войти по email</button>
-          <button id="register-email">Регистрация</button>
+          <button id="register-email" class="secondary">Регистрация</button>
         </div>
       </div>
 
       <div id="error-box"></div>
     </div>
 
-    <div id="logged-in" style="display: none;">
-      <button id="logout-btn">Выйти</button>
-      <span id="user-info" style="margin-left: 10px; font-size: 14px;"></span>
+    <div id="logged-in" class="row" style="display: none;">
+      <span id="user-badge"><span class="dot"></span><span id="user-info"></span></span>
+      <button id="logout-btn" class="secondary">Выйти</button>
     </div>
   </div>
 
   <!-- ФОРМА (скрыта до входа) -->
-  <form id="student-form">
-    <label>Имя
-      <input type="text" id="name" required>
-    </label>
-    <label>Специальность
-      <input type="text" id="major" required>
-    </label>
-    <label>Год выпуска
-      <input type="number" id="gradYear" required>
-    </label>
-    <button type="submit">Добавить студента</button>
+  <form id="student-form" class="card">
+    <h2>Добавить студента</h2>
+    <div class="grid">
+      <label>Имя
+        <input type="text" id="name" required>
+      </label>
+      <label>Специальность
+        <input type="text" id="major" required>
+      </label>
+      <label>Год выпуска
+        <input type="number" id="gradYear" required min="1900" max="2100">
+      </label>
+    </div>
+    <div class="actions">
+      <button type="submit">Добавить студента</button>
+    </div>
   </form>
 
   <!-- ОБЛАСТЬ ОТОБРАЖЕНИЯ -->
-  <div id="student-display">Войдите, чтобы увидеть студентов.</div>
+  <div id="student-display" class="card">
+    <div class="empty">Войдите, чтобы увидеть список студентов.</div>
+  </div>
+</div>
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-app.js";
@@ -97,25 +254,33 @@
 
   const studentsRef = ref(database, 'students');
 
-  // Элементы
   const form = document.getElementById('student-form');
   const displayElement = document.getElementById('student-display');
   const loggedOut = document.getElementById('logged-out');
   const loggedIn = document.getElementById('logged-in');
   const userInfo = document.getElementById('user-info');
   const errorBox = document.getElementById('error-box');
-
   const emailInput = document.getElementById('email');
   const passwordInput = document.getElementById('password');
+  const submitBtn = form.querySelector('button[type="submit"]');
 
   let unsubscribe = null;
 
-  function showError(err) {
+  const showError = (err) => {
     errorBox.textContent = err && err.message ? err.message : String(err);
-  }
+  };
+  const clearError = () => { errorBox.textContent = ''; };
 
-  function clearError() {
-    errorBox.textContent = '';
+  // Имя пользователя для отображения
+  function getDisplayLabel(user) {
+    const pd = user.providerData && user.providerData[0];
+    const providerId = pd ? pd.providerId : '';
+
+    if (providerId === 'github.com') {
+      // У GitHub в displayName обычно никнейм
+      return pd.displayName || (user.displayName) || pd.email || user.uid;
+    }
+    return user.displayName || user.email || user.uid;
   }
 
   // --- ВХОД ---
@@ -133,10 +298,7 @@
     clearError();
     const email = emailInput.value.trim();
     const password = passwordInput.value;
-    if (!email || !password) {
-      showError({ message: 'Введите email и пароль.' });
-      return;
-    }
+    if (!email || !password) return showError({ message: 'Введите email и пароль.' });
     signInWithEmailAndPassword(auth, email, password).catch(showError);
   });
 
@@ -144,75 +306,88 @@
     clearError();
     const email = emailInput.value.trim();
     const password = passwordInput.value;
-    if (!email || !password) {
-      showError({ message: 'Введите email и пароль.' });
-      return;
-    }
-    if (password.length < 6) {
-      showError({ message: 'Пароль должен быть не короче 6 символов.' });
-      return;
-    }
+    if (!email || !password) return showError({ message: 'Введите email и пароль.' });
+    if (password.length < 6) return showError({ message: 'Пароль должен быть не короче 6 символов.' });
     createUserWithEmailAndPassword(auth, email, password).catch(showError);
   });
 
-  document.getElementById('logout-btn').addEventListener('click', () => {
-    signOut(auth);
-  });
+  document.getElementById('logout-btn').addEventListener('click', () => signOut(auth));
 
   // --- СОСТОЯНИЕ АВТОРИЗАЦИИ ---
-  onAuthStateChanged(auth, (user) => {
+  onAuthStateChanged(auth, async (user) => {
     if (user) {
+      // Обновляем профиль, чтобы получить актуальный displayName (например, никнейм GitHub)
+      try { await user.reload(); } catch (_) {}
+
+      const currentUser = auth.currentUser || user;
       loggedOut.style.display = 'none';
-      loggedIn.style.display = 'block';
-      userInfo.textContent = 'Вы вошли как: ' + (user.displayName || user.email || user.uid);
-      form.style.display = 'flex';
+      loggedIn.style.display = 'flex';
+      userInfo.textContent = 'Вы вошли как ' + getDisplayLabel(currentUser);
+      form.style.display = 'block';
       clearError();
 
+      if (unsubscribe) unsubscribe();
       unsubscribe = onValue(studentsRef, (snapshot) => {
         const data = snapshot.val();
         if (!data) {
-          displayElement.textContent = 'Студентов нет.';
+          displayElement.innerHTML = '<div class="empty">Студентов пока нет. Добавьте первого.</div>';
           return;
         }
-        const html = Object.entries(data).map(([key, s]) => `
+        const items = Object.entries(data)
+          .map(([key, s]) => ({ key, ...s }))
+          .sort((a, b) => (Number(b.gradYear) || 0) - (Number(a.gradYear) || 0));
+
+        displayElement.innerHTML = items.map((s) => `
           <div class="student">
-            <p><strong>Имя:</strong> ${s.name ?? '-'}</p>
-            <p><strong>Специальность:</strong> ${s.major ?? '-'}</p>
-            <p><strong>Год выпуска:</strong> ${s.gradYear ?? '-'}</p>
+            <div class="name">${escapeHtml(s.name ?? '-')}</div>
+            <div class="meta">
+              <span>${escapeHtml(s.major ?? '-')}</span>
+              <span>Год выпуска: ${escapeHtml(String(s.gradYear ?? '-'))}</span>
+            </div>
           </div>
-          <hr>
         `).join('');
-        displayElement.innerHTML = html;
       }, (err) => {
-        displayElement.textContent = 'Ошибка чтения базы: ' + err.message;
+        displayElement.innerHTML = `<div class="empty">Ошибка чтения базы: ${escapeHtml(err.message)}</div>`;
       });
     } else {
       loggedOut.style.display = 'block';
       loggedIn.style.display = 'none';
       userInfo.textContent = '';
       form.style.display = 'none';
-      displayElement.textContent = 'Войдите, чтобы увидеть список студентов.';
-      if (unsubscribe) {
-        unsubscribe();
-        unsubscribe = null;
-      }
+      displayElement.innerHTML = '<div class="empty">Войдите, чтобы увидеть список студентов.</div>';
+      if (unsubscribe) { unsubscribe(); unsubscribe = null; }
     }
   });
 
   // --- ДОБАВЛЕНИЕ СТУДЕНТА ---
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const name = document.getElementById('name').value.trim();
     const major = document.getElementById('major').value.trim();
     const gradYear = Number(document.getElementById('gradYear').value);
     if (!name || !major || !gradYear) return;
 
-    const newStudentRef = push(studentsRef);
-    set(newStudentRef, { name, major, gradYear })
-      .then(() => form.reset())
-      .catch((error) => alert('Не удалось сохранить: ' + error.message));
+    submitBtn.disabled = true;
+    try {
+      const newStudentRef = push(studentsRef);
+      await set(newStudentRef, { name, major, gradYear });
+      form.reset();
+      // Список обновится сам через onValue
+    } catch (error) {
+      alert('Не удалось сохранить: ' + error.message);
+    } finally {
+      submitBtn.disabled = false;
+    }
   });
-</script>
 
+  function escapeHtml(str) {
+    return String(str)
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+      .replaceAll("'", '&#39;');
+  }
+</script>
 </body>
 </html>
