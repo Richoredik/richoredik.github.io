@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Студенты — вход и база</title>
+    <title>Вход на сайт</title>
     <style>
         :root {
             --bg-color: #f3f4f6;
@@ -29,10 +29,10 @@
             color: var(--text-main);
             display: flex;
             justify-content: center;
-            align-items: flex-start;
+            align-items: center; /* Центрируем по вертикали, так как контента стало меньше */
             min-height: 100vh;
             margin: 0;
-            padding: 40px 20px;
+            padding: 20px;
         }
 
         .container {
@@ -41,7 +41,7 @@
             border-radius: 12px;
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
             width: 100%;
-            max-width: 520px;
+            max-width: 420px;
         }
 
         h2 { margin-top: 0; margin-bottom: 8px; font-size: 24px; text-align: center; }
@@ -49,7 +49,6 @@
             text-align: center; color: var(--text-muted);
             font-size: 14px; margin: 0 0 24px;
         }
-        h3 { font-size: 17px; margin: 0 0 14px; }
 
         .field { margin-bottom: 12px; text-align: left; }
         .field input {
@@ -98,7 +97,7 @@
         }
         .btn-outline:hover:not(:disabled) { background-color: var(--primary); color: white; }
 
-        .btn-logout { background-color: var(--danger); margin-top: 4px; }
+        .btn-logout { background-color: var(--danger); margin-top: 15px; }
         .btn-logout:hover { background-color: var(--danger-hover); }
 
         .section-label {
@@ -115,8 +114,7 @@
 
         #profile-section {
             display: none; flex-direction: column; align-items: center;
-            margin-bottom: 20px; padding-bottom: 20px;
-            border-bottom: 1px solid var(--input-border);
+            text-align: center;
         }
         .avatar {
             width: 90px; height: 90px; border-radius: 50%;
@@ -125,32 +123,6 @@
         }
         .user-name { font-size: 20px; font-weight: 600; margin: 0 0 5px 0; }
         .user-email { font-size: 14px; color: var(--text-muted); margin: 0 0 15px 0; }
-
-        #student-form { display: none; }
-        #student-form .grid {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
-        }
-        @media (max-width: 480px) { #student-form .grid { grid-template-columns: 1fr; } }
-        #student-form label {
-            display: flex; flex-direction: column; gap: 6px;
-            font-size: 13px; color: var(--text-muted); font-weight: 500;
-        }
-
-        .list-title { font-size: 17px; margin: 22px 0 12px; }
-        #student-display { display: grid; gap: 10px; }
-        .student {
-            background: #f9fafb;
-            border: 1px solid var(--input-border);
-            border-radius: 10px;
-            padding: 12px 14px;
-            display: grid; gap: 4px;
-        }
-        .student .name { font-weight: 600; font-size: 16px; }
-        .student .meta {
-            font-size: 14px; color: var(--text-muted);
-            display: flex; flex-wrap: wrap; gap: 14px;
-        }
-        .empty { color: var(--text-muted); font-size: 14px; padding: 8px 2px; }
 
         #error-msg, #success-msg {
             display: none; padding: 10px; border-radius: 6px;
@@ -174,7 +146,7 @@
     <!-- ВХОД -->
     <div id="login-section">
         <h2>Вход на сайт</h2>
-        <p class="subtitle">Войдите, чтобы просматривать и добавлять студентов</p>
+        <p class="subtitle">Войдите, чтобы продолжить</p>
 
         <!-- Email -->
         <div class="section-label">Почта и пароль</div>
@@ -215,29 +187,6 @@
         <button id="logoutBtn" class="btn btn-logout">Выйти</button>
     </div>
 
-    <!-- ФОРМА -->
-    <form id="student-form">
-        <h3>Добавить студента</h3>
-        <div class="grid">
-            <label>Имя
-                <input type="text" id="name" required>
-            </label>
-            <label>Специальность
-                <input type="text" id="major" required>
-            </label>
-            <label>Год выпуска
-                <input type="number" id="gradYear" required min="1900" max="2100">
-            </label>
-        </div>
-        <button type="submit" class="btn btn-email" style="margin-top:14px;">Добавить студента</button>
-    </form>
-
-    <!-- СПИСОК -->
-    <div class="list-title" id="list-title" style="display:none;">Список студентов</div>
-    <div id="student-display">
-        <div class="empty">Войдите, чтобы увидеть список студентов.</div>
-    </div>
-
     <div id="loader" class="loader"></div>
     <p id="error-msg"></p>
     <p id="success-msg"></p>
@@ -256,14 +205,11 @@
         signInWithEmailAndPassword,
         createUserWithEmailAndPassword
     } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-    import { getDatabase, ref, push, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 
-    // === ВАШ НОВЫЙ КОНФИГ (planning-with-ai-513dc) ===
+    // === ВАШ КОНФИГ (planning-with-ai-513dc) ===
     const firebaseConfig = {
         apiKey: "AIzaSyCsUXVS75BPrKnxSguiZoGs0NIhPGY9WOo",
         authDomain: "planning-with-ai-513dc.firebaseapp.com",
-        // Обязательно добавляем URL базы данных, иначе она не подключится
-        databaseURL: "https://planning-with-ai-513dc-default-rtdb.firebaseio.com",
         projectId: "planning-with-ai-513dc",
         storageBucket: "planning-with-ai-513dc.firebasestorage.app",
         messagingSenderId: "498049262142",
@@ -272,8 +218,6 @@
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
-    const database = getDatabase(app);
-    const studentsRef = ref(database, 'students');
 
     // Элементы
     const loginSection = document.getElementById('login-section');
@@ -290,14 +234,8 @@
     const passwordInput = document.getElementById('passwordInput');
     const emailLoginBtn = document.getElementById('emailLoginBtn');
     const emailRegisterBtn = document.getElementById('emailRegisterBtn');
-    const listTitle = document.getElementById('list-title');
-
-    const studentForm = document.getElementById('student-form');
-    const studentDisplay = document.getElementById('student-display');
-    const submitBtn = studentForm.querySelector('button[type="submit"]');
 
     let pendingCredential = null;
-    let unsubscribe = null;
 
     // --- ВАЛИДАЦИЯ ---
     const isValidEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
@@ -330,15 +268,7 @@
         googleBtn.disabled = isLoading;
         emailLoginBtn.disabled = isLoading;
         emailRegisterBtn.disabled = isLoading;
-        submitBtn.disabled = isLoading;
     };
-
-    const escapeHtml = (str) => String(str)
-        .replaceAll('&', '&amp;')
-        .replaceAll('<', '&lt;')
-        .replaceAll('>', '&gt;')
-        .replaceAll('"', '&quot;')
-        .replaceAll("'", '&#39;');
 
     function getDisplayLabel(user) {
         const pd = user.providerData && user.providerData[0];
@@ -355,12 +285,8 @@
             try { await user.reload(); } catch (_) {}
             const currentUser = auth.currentUser || user;
 
-            console.log('[auth] вошёл:', currentUser.uid, currentUser.email);
-
             loginSection.style.display = 'none';
             profileSection.style.display = 'flex';
-            studentForm.style.display = 'block';
-            listTitle.style.display = 'block';
 
             userName.textContent = getDisplayLabel(currentUser);
             userEmail.textContent = currentUser.email || '';
@@ -368,54 +294,16 @@
                 'https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp&f=y';
 
             hideMessages();
-
-            if (unsubscribe) unsubscribe();
-            console.log('[db] подписываюсь на', studentsRef.toString());
-            unsubscribe = onValue(studentsRef, (snapshot) => {
-                const data = snapshot.val();
-                console.log('[db] snapshot:', data);
-
-                if (!data) {
-                    studentDisplay.innerHTML = '<div class="empty">Студентов пока нет. Добавьте первого.</div>';
-                    return;
-                }
-                const items = Object.entries(data)
-                    .map(([key, s]) => ({ key, ...s }))
-                    .sort((a, b) => (Number(b.gradYear) || 0) - (Number(a.gradYear) || 0));
-
-                studentDisplay.innerHTML = items.map((s) => `
-                    <div class="student">
-                        <div class="name">${escapeHtml(s.name ?? '-')}</div>
-                        <div class="meta">
-                            <span>${escapeHtml(s.major ?? '-')}</span>
-                            <span>Год выпуска: ${escapeHtml(String(s.gradYear ?? '-'))}</span>
-                        </div>
-                    </div>
-                `).join('');
-            }, (err) => {
-                console.error('[db] ошибка чтения:', err);
-                studentDisplay.innerHTML = `
-                    <div class="empty">
-                        Ошибка чтения данных: <b>${escapeHtml(err.message)}</b><br>
-                        Проверьте Realtime Database → Rules. Должно быть разрешено чтение
-                        авторизованным: <code>".read": "auth != null"</code>.
-                    </div>`;
-            });
         } else {
-            console.log('[auth] пользователь вышел');
             profileSection.style.display = 'none';
             loginSection.style.display = 'block';
-            studentForm.style.display = 'none';
-            listTitle.style.display = 'none';
-            studentDisplay.innerHTML = '<div class="empty">Войдите, чтобы увидеть список студентов.</div>';
             hideMessages();
             emailInput.value = '';
             passwordInput.value = '';
-            if (unsubscribe) { unsubscribe(); unsubscribe = null; }
         }
     });
 
-    // --- EMAIL ---
+    // --- EMAIL ВХОД ---
     emailLoginBtn.addEventListener('click', () => {
         const email = emailInput.value.trim();
         const password = passwordInput.value;
@@ -436,6 +324,7 @@
             .finally(() => setLoading(false));
     });
 
+    // --- EMAIL РЕГИСТРАЦИЯ ---
     emailRegisterBtn.addEventListener('click', () => {
         const email = emailInput.value.trim();
         const password = passwordInput.value;
@@ -496,40 +385,6 @@
     // --- ВЫХОД ---
     document.getElementById('logoutBtn').addEventListener('click', () => {
         signOut(auth).catch((e) => showError("Ошибка выхода: " + e.message));
-    });
-
-    // --- ДОБАВЛЕНИЕ ---
-    studentForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const name = document.getElementById('name').value.trim();
-        const major = document.getElementById('major').value.trim();
-        const gradYear = Number(document.getElementById('gradYear').value);
-
-        if (!name || !major || !gradYear) {
-            showError("Заполните все поля (имя, специальность, год).");
-            return;
-        }
-
-        if (!auth.currentUser) {
-            showError("Вы не авторизованы. Войдите заново.");
-            return;
-        }
-
-        hideMessages(); setLoading(true);
-        try {
-            console.log('[db] пишу в', studentsRef.toString());
-            const newStudentRef = push(studentsRef);
-            console.log('[db] ключ:', newStudentRef.key);
-            await set(newStudentRef, { name, major, gradYear });
-            console.log('[db] запись успешна');
-            studentForm.reset();
-            showSuccess("Студент добавлен!");
-        } catch (error) {
-            console.error('[db] ошибка записи:', error);
-            showError(`Не удалось сохранить: ${error.message}`);
-        } finally {
-            setLoading(false);
-        }
     });
 </script>
 </body>
