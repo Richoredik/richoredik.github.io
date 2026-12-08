@@ -3,389 +3,705 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Вход на сайт</title>
+    <title>Вход и база данных — Firebase</title>
     <style>
         :root {
-            --bg-color: #f3f4f6;
+            --bg-top: #0f172a;
+            --bg-bottom: #1e293b;
             --card-bg: #ffffff;
-            --text-main: #1f2937;
-            --text-muted: #6b7280;
-            --primary: #3b82f6;
-            --primary-hover: #2563eb;
-            --github: #24292f;
-            --github-hover: #000000;
-            --danger: #ef4444;
-            --danger-hover: #dc2626;
-            --input-border: #d1d5db;
-            --success: #10b981;
-            --success-hover: #059669;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --accent: #0d9488;
+            --accent-hover: #0f766e;
+            --github: #18181b;
+            --github-hover: #27272a;
+            --danger: #dc2626;
+            --danger-bg: #fef2f2;
+            --success: #059669;
+            --success-bg: #ecfdf5;
+            --google: #ea4335;
+            --google-hover: #d33828;
         }
 
-        * { box-sizing: border-box; }
+        .btn-google {
+            background: var(--google);
+            color: #ffffff;
+            margin-top: 10px;
+        }
+
+        .btn-google:hover:not(:disabled) {
+            background: var(--google-hover);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
 
         body {
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-color);
+            font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
             color: var(--text-main);
             display: flex;
             justify-content: center;
-            align-items: center; /* Центрируем по вертикали, так как контента стало меньше */
+            align-items: center;
             min-height: 100vh;
             margin: 0;
             padding: 20px;
         }
 
-        .container {
-            background-color: var(--card-bg);
+        .card {
+            background: var(--card-bg);
+            border-radius: 18px;
             padding: 32px;
-            border-radius: 12px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
             width: 100%;
-            max-width: 420px;
+            max-width: 440px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
         }
 
-        h2 { margin-top: 0; margin-bottom: 8px; font-size: 24px; text-align: center; }
+        .title {
+            margin: 0 0 6px;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
         .subtitle {
-            text-align: center; color: var(--text-muted);
-            font-size: 14px; margin: 0 0 24px;
+            margin: 0 0 24px;
+            font-size: 14px;
+            color: var(--text-muted);
         }
 
-        .field { margin-bottom: 12px; text-align: left; }
-        .field input {
+        .mode-switch {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .mode-btn {
+            border: none;
+            background: transparent;
+            padding: 8px 12px;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .mode-btn.active {
+            background: var(--card-bg);
+            color: var(--text-main);
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+        }
+
+        .field {
+            margin-bottom: 14px;
+            text-align: left;
+        }
+
+        .field label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #334155;
+        }
+
+        .field input,
+        .field textarea {
             width: 100%;
-            padding: 12px;
-            border: 1px solid var(--input-border);
-            border-radius: 8px;
-            font-size: 16px;
+            padding: 11px 13px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 15px;
+            font-family: inherit;
             outline: none;
-            transition: border-color 0.2s, box-shadow 0.2s;
+            transition: border-color 0.15s, box-shadow 0.15s;
         }
-        .field input:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+
+        .field textarea {
+            min-height: 84px;
+            resize: vertical;
         }
-        .password-hint { font-size: 12px; color: var(--text-muted); margin-top: 4px; display: block; }
+
+        .field input:focus,
+        .field textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+        }
 
         .btn {
-            display: flex; align-items: center; justify-content: center;
+            width: 100%;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             gap: 8px;
-            width: 100%; padding: 12px;
-            border: none; border-radius: 8px;
-            font-size: 16px; font-weight: 500; color: white;
-            cursor: pointer; transition: background-color 0.2s, transform 0.1s;
+            transition: background-color 0.15s, transform 0.1s;
         }
-        .btn:active { transform: scale(0.98); }
-        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
-        .btn-github { background-color: var(--github); margin-bottom: 10px; }
-        .btn-github:hover:not(:disabled) { background-color: var(--github-hover); }
-
-        .btn-google {
-            background-color: #ffffff;
-            color: #1f2937;
-            border: 1px solid var(--input-border);
+        .btn:active {
+            transform: scale(0.99);
         }
-        .btn-google:hover:not(:disabled) { background-color: #f3f4f6; }
 
-        .btn-email { background-color: var(--success); margin-bottom: 10px; }
-        .btn-email:hover:not(:disabled) { background-color: var(--success-hover); }
-
-        .btn-outline {
-            background-color: transparent;
-            border: 2px solid var(--primary);
-            color: var(--primary);
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
         }
-        .btn-outline:hover:not(:disabled) { background-color: var(--primary); color: white; }
 
-        .btn-logout { background-color: var(--danger); margin-top: 15px; }
-        .btn-logout:hover { background-color: var(--danger-hover); }
+        .btn-primary {
+            background: var(--accent);
+            color: #ffffff;
+        }
 
-        .section-label {
-            display: flex; align-items: center;
-            font-size: 13px; color: var(--text-muted);
-            margin: 22px 0 10px;
+        .btn-primary:hover:not(:disabled) {
+            background: var(--accent-hover);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 18px 0;
+            color: var(--text-muted);
+            font-size: 12px;
             text-transform: uppercase;
-            letter-spacing: 0.04em;
+            letter-spacing: 0.06em;
         }
-        .section-label::after {
-            content: ''; flex: 1; margin-left: 10px;
-            border-bottom: 1px solid var(--input-border);
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .btn-github {
+            background: var(--github);
+            color: #ffffff;
+        }
+
+        .btn-github:hover:not(:disabled) {
+            background: var(--github-hover);
         }
 
         #profile-section {
-            display: none; flex-direction: column; align-items: center;
-            text-align: center;
+            display: none;
         }
-        .avatar {
-            width: 90px; height: 90px; border-radius: 50%;
-            object-fit: cover; border: 4px solid var(--primary);
-            margin-bottom: 15px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-        }
-        .user-name { font-size: 20px; font-weight: 600; margin: 0 0 5px 0; }
-        .user-email { font-size: 14px; color: var(--text-muted); margin: 0 0 15px 0; }
 
-        #error-msg, #success-msg {
-            display: none; padding: 10px; border-radius: 6px;
-            font-size: 14px; margin-top: 15px;
-            text-align: left; word-break: break-word;
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 18px;
         }
-        #error-msg { color: var(--danger); background-color: #fee2e2; border: 1px solid #f87171; }
-        #success-msg { color: #059669; background-color: #d1fae5; border: 1px solid #34d399; }
+
+        .avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent);
+            flex-shrink: 0;
+        }
+
+        .user-name {
+            margin: 0 0 4px;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .user-email {
+            margin: 0;
+            font-size: 13px;
+            color: var(--text-muted);
+            word-break: break-all;
+        }
+
+        .auth-meta {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 18px;
+            font-size: 13px;
+        }
+
+        .auth-meta-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 0;
+        }
+
+        .auth-meta-row + .auth-meta-row {
+            border-top: 1px dashed var(--border);
+        }
+
+        .meta-label {
+            color: var(--text-muted);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            background: #ccfbf1;
+            color: #0f766e;
+        }
+
+        .providers-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: flex-end;
+        }
+
+        .provider-chip {
+            font-size: 12px;
+            font-weight: 500;
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+
+        .db-box {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 14px;
+        }
+
+        .db-box-title {
+            margin: 0 0 10px;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .db-output {
+            margin-top: 12px;
+            padding: 10px 12px;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 13px;
+            color: #0f172a;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .btn-logout {
+            background: #f1f5f9;
+            color: #0f172a;
+            border: 1px solid var(--border);
+        }
+
+        .btn-logout:hover:not(:disabled) {
+            background: #e2e8f0;
+        }
+
+        .alert {
+            display: none;
+            margin-top: 14px;
+            padding: 11px 13px;
+            border-radius: 10px;
+            font-size: 13px;
+            line-height: 1.45;
+        }
+
+        .alert-error {
+            background: var(--danger-bg);
+            color: var(--danger);
+            border: 1px solid #fecaca;
+        }
+
+        .alert-success {
+            background: var(--success-bg);
+            color: var(--success);
+            border: 1px solid #a7f3d0;
+        }
 
         .loader {
-            border: 3px solid #f3f3f3; border-top: 3px solid var(--primary);
-            border-radius: 50%; width: 20px; height: 20px;
-            animation: spin 1s linear infinite; display: none; margin: 10px auto;
+            display: none;
+            width: 22px;
+            height: 22px;
+            border: 3px solid #e2e8f0;
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 14px auto 0;
         }
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
     </style>
 </head>
 <body>
+    <main class="card">
+        <!-- ЭКРАН АВТОРИЗАЦИИ -->
+        <section id="login-section" style="display: block;">
+            <h1 class="title">Авторизация</h1>
+            <p class="subtitle">Войдите через электронную почту, GitHub или Google</p>
 
-<div class="container">
-    <!-- ВХОД -->
-    <div id="login-section">
-        <h2>Вход на сайт</h2>
-        <p class="subtitle">Войдите, чтобы продолжить</p>
+            <div class="mode-switch" role="tablist" aria-label="Режим почты">
+                <button id="tabLogin" class="mode-btn active" type="button">Вход</button>
+                <button id="tabRegister" class="mode-btn" type="button">Регистрация</button>
+            </div>
 
-        <!-- Email -->
-        <div class="section-label">Почта и пароль</div>
-        <div class="field">
-            <input type="email" id="emailInput" placeholder="Email" autocomplete="email">
-        </div>
-        <div class="field">
-            <input type="password" id="passwordInput" placeholder="Пароль" autocomplete="current-password">
-            <span class="password-hint">Мин. 8 символов, заглавные, строчные и спецсимволы.</span>
-        </div>
-        <button id="emailLoginBtn" class="btn btn-email">Войти по почте</button>
-        <button id="emailRegisterBtn" class="btn btn-outline">Зарегистрироваться</button>
+            <form id="emailForm">
+                <div class="field">
+                    <label for="emailInput">Электронная почта</label>
+                    <input id="emailInput" type="email" placeholder="name@example.com" required="" autocomplete="email">
+                </div>
+                <div class="field">
+                    <label for="passwordInput">Пароль</label>
+                    <input id="passwordInput" type="password" placeholder="Минимум 6 символов" minlength="6" required="" autocomplete="current-password">
+                </div>
+                <button id="emailSubmitBtn" class="btn btn-primary" type="submit">Войти по почте</button>
+            </form>
 
-        <!-- Соцвход -->
-        <div class="section-label">Быстрый вход</div>
-        <button id="githubBtn" class="btn btn-github">
-            <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
-            </svg>
-            Войти через GitHub
-        </button>
-        <button id="googleBtn" class="btn btn-google">
-            <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
-                <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/>
-                <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>
-                <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/>
-                <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/>
-            </svg>
-            Войти через Google
-        </button>
-    </div>
+            <div class="divider">или</div>
 
-    <!-- ПРОФИЛЬ -->
-    <div id="profile-section">
-        <img id="userAvatar" class="avatar" src="" alt="Аватар">
-        <p id="userName" class="user-name"></p>
-        <p id="userEmail" class="user-email"></p>
-        <button id="logoutBtn" class="btn btn-logout">Выйти</button>
-    </div>
+            <button id="githubBtn" class="btn btn-github" type="button">Продолжить с GitHub</button>
+            <button id="googleBtn" class="btn btn-google" type="button">Продолжить с Google</button>
+        </section>
 
-    <div id="loader" class="loader"></div>
-    <p id="error-msg"></p>
-    <p id="success-msg"></p>
-</div>
+        <!-- ЭКРАН ПРОФИЛЯ И БАЗЫ ДАННЫХ -->
+        <section id="profile-section" style="display: none;">
+            <div class="profile-header">
+                <img id="userAvatar" class="avatar" src="https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp&amp;f=y" alt="Аватар пользователя">
+                <div>
+                    <h2 id="userName" class="user-name">Пользователь</h2>
+                    <p id="userEmail" class="user-email">email@example.com</p>
+                </div>
+            </div>
 
-<script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-    import {
-        getAuth,
-        signInWithPopup,
-        GithubAuthProvider,
-        GoogleAuthProvider,
-        onAuthStateChanged,
-        signOut,
-        linkWithCredential,
-        signInWithEmailAndPassword,
-        createUserWithEmailAndPassword
-    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+            <div class="auth-meta">
+                <div class="auth-meta-row">
+                    <span class="meta-label">Способ входа:</span>
+                    <span id="authMethodBadge" class="badge">Электронная почта</span>
+                </div>
+                <div class="auth-meta-row">
+                    <span class="meta-label">Провайдеры аккаунта:</span>
+                    <div id="linkedProviders" class="providers-list"></div>
+                </div>
+            </div>
 
-    // === ВАШ КОНФИГ (planning-with-ai-513dc) ===
-    const firebaseConfig = {
-        apiKey: "AIzaSyCsUXVS75BPrKnxSguiZoGs0NIhPGY9WOo",
-        authDomain: "planning-with-ai-513dc.firebaseapp.com",
-        projectId: "planning-with-ai-513dc",
-        storageBucket: "planning-with-ai-513dc.firebasestorage.app",
-        messagingSenderId: "498049262142",
-        appId: "1:498049262142:web:47164b6538522edc16e76f"
-    };
+            <div class="db-box">
+                <h3 class="db-box-title">Данные в Realtime Database</h3>
+                <form id="dbForm">
+                    <div class="field">
+                        <label for="noteInput">Моя заметка</label>
+                        <textarea id="noteInput" placeholder="Введите текст для сохранения в БД..."></textarea>
+                    </div>
+                    <button id="saveNoteBtn" class="btn btn-primary" type="submit">Сохранить в БД</button>
+                </form>
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
+                <div class="db-output">
+                    <strong>Текущее значение из БД:</strong>
+                    <div id="dbValue">—</div>
+                </div>
+            </div>
 
-    // Элементы
-    const loginSection = document.getElementById('login-section');
-    const profileSection = document.getElementById('profile-section');
-    const userAvatar = document.getElementById('userAvatar');
-    const userName = document.getElementById('userName');
-    const userEmail = document.getElementById('userEmail');
-    const errorMsg = document.getElementById('error-msg');
-    const successMsg = document.getElementById('success-msg');
-    const loader = document.getElementById('loader');
-    const githubBtn = document.getElementById('githubBtn');
-    const googleBtn = document.getElementById('googleBtn');
-    const emailInput = document.getElementById('emailInput');
-    const passwordInput = document.getElementById('passwordInput');
-    const emailLoginBtn = document.getElementById('emailLoginBtn');
-    const emailRegisterBtn = document.getElementById('emailRegisterBtn');
+            <button id="logoutBtn" class="btn btn-logout" type="button">Выйти из аккаунта</button>
+        </section>
 
-    let pendingCredential = null;
+        <div id="loader" class="loader" style="display: none;"></div>
+        <div id="errorMsg" class="alert alert-error" style="display: none;"></div>
+        <div id="successMsg" class="alert alert-success" style="display: none;"></div>
+    </main>
 
-    // --- ВАЛИДАЦИЯ ---
-    const isValidEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    const isStrongPassword = (password) => {
-        if (password.length < 8) return { valid: false, msg: "Пароль должен быть не менее 8 символов." };
-        if (!/[A-Z]/.test(password)) return { valid: false, msg: "Пароль должен содержать хотя бы одну заглавную букву." };
-        if (!/[a-z]/.test(password)) return { valid: false, msg: "Пароль должен содержать хотя бы одну строчную букву." };
-        if (!/[^A-Za-z0-9]/.test(password)) return { valid: false, msg: "Пароль должен содержать хотя бы один спецсимвол." };
-        return { valid: true, msg: "" };
-    };
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+        import {
+            getAuth,
+            signInWithEmailAndPassword,
+            createUserWithEmailAndPassword,
+            signInWithPopup,
+            GithubAuthProvider,
+            GoogleAuthProvider,
+            onAuthStateChanged,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+        
+        // ИМПОРТИРУЕМ REALTIME DATABASE
+        import {
+            getDatabase,
+            ref,
+            set,
+            onValue
+        } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 
-    // --- UI ---
-    const showError = (message) => {
-        errorMsg.textContent = message;
-        errorMsg.style.display = 'block';
-        successMsg.style.display = 'none';
-    };
-    const showSuccess = (message) => {
-        successMsg.textContent = message;
-        successMsg.style.display = 'block';
-        errorMsg.style.display = 'none';
-    };
-    const hideMessages = () => {
-        errorMsg.style.display = 'none';
-        successMsg.style.display = 'none';
-    };
-    const setLoading = (isLoading) => {
-        loader.style.display = isLoading ? 'block' : 'none';
-        githubBtn.disabled = isLoading;
-        googleBtn.disabled = isLoading;
-        emailLoginBtn.disabled = isLoading;
-        emailRegisterBtn.disabled = isLoading;
-    };
+        // ВАШ КОНФИГ (planning-with-ai-513dc)
+        const firebaseConfig = {
+            apiKey: "AIzaSyCsUXVS75BPrKnxSguiZoGs0NIhPGY9WOo",
+            authDomain: "planning-with-ai-513dc.firebaseapp.com",
+            databaseURL: "https://planning-with-ai-513dc-default-rtdb.firebaseio.com",
+            projectId: "planning-with-ai-513dc",
+            storageBucket: "planning-with-ai-513dc.firebasestorage.app",
+            messagingSenderId: "498049262142",
+            appId: "1:498049262142:web:47164b6538522edc16e76f"
+        };
 
-    function getDisplayLabel(user) {
-        const pd = user.providerData && user.providerData[0];
-        const providerId = pd ? pd.providerId : '';
-        if (providerId === 'github.com') {
-            return pd.displayName || user.displayName || pd.email || user.uid;
-        }
-        return user.displayName || user.email || user.uid;
-    }
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getDatabase(app); // Инициализируем базу
 
-    // --- СОСТОЯНИЕ ВХОДА ---
-    onAuthStateChanged(auth, async (user) => {
-        if (user) {
-            try { await user.reload(); } catch (_) {}
-            const currentUser = auth.currentUser || user;
+        const loginSection = document.getElementById("login-section");
+        const profileSection = document.getElementById("profile-section");
+        const tabLogin = document.getElementById("tabLogin");
+        const tabRegister = document.getElementById("tabRegister");
+        const emailForm = document.getElementById("emailForm");
+        const emailInput = document.getElementById("emailInput");
+        const passwordInput = document.getElementById("passwordInput");
+        const emailSubmitBtn = document.getElementById("emailSubmitBtn");
+        const githubBtn = document.getElementById("githubBtn");
+        const googleBtn = document.getElementById("googleBtn");
+        const logoutBtn = document.getElementById("logoutBtn");
 
-            loginSection.style.display = 'none';
-            profileSection.style.display = 'flex';
+        const userAvatar = document.getElementById("userAvatar");
+        const userName = document.getElementById("userName");
+        const userEmail = document.getElementById("userEmail");
+        const authMethodBadge = document.getElementById("authMethodBadge");
+        const linkedProviders = document.getElementById("linkedProviders");
 
-            userName.textContent = getDisplayLabel(currentUser);
-            userEmail.textContent = currentUser.email || '';
-            userAvatar.src = currentUser.photoURL ||
-                'https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp&f=y';
+        const dbForm = document.getElementById("dbForm");
+        const noteInput = document.getElementById("noteInput");
+        const saveNoteBtn = document.getElementById("saveNoteBtn");
+        const dbValue = document.getElementById("dbValue");
 
-            hideMessages();
-        } else {
-            profileSection.style.display = 'none';
-            loginSection.style.display = 'block';
-            hideMessages();
-            emailInput.value = '';
-            passwordInput.value = '';
-        }
-    });
+        const loader = document.getElementById("loader");
+        const errorMsg = document.getElementById("errorMsg");
+        const successMsg = document.getElementById("successMsg");
 
-    // --- EMAIL ВХОД ---
-    emailLoginBtn.addEventListener('click', () => {
-        const email = emailInput.value.trim();
-        const password = passwordInput.value;
-        if (!isValidEmail(email)) return showError("Введите корректный Email.");
-        if (!password) return showError("Введите пароль.");
+        let isRegisterMode = false;
+        let currentUserId = null;
+        let unsubscribeDb = null;
 
-        hideMessages(); setLoading(true);
-        signInWithEmailAndPassword(auth, email, password)
-            .then(() => showSuccess("Вы успешно вошли!"))
-            .catch((error) => {
-                let msg = "Ошибка входа: ";
-                if (error.code === 'auth/invalid-credential') msg += "Неверный email или пароль.";
-                else if (error.code === 'auth/user-not-found') msg += "Пользователь не найден.";
-                else if (error.code === 'auth/wrong-password') msg += "Неверный пароль.";
-                else msg += error.message;
-                showError(msg);
-            })
-            .finally(() => setLoading(false));
-    });
+        const providerLabels = {
+            "password": "Электронная почта",
+            "github.com": "GitHub",
+            "google.com": "Google"
+        };
 
-    // --- EMAIL РЕГИСТРАЦИЯ ---
-    emailRegisterBtn.addEventListener('click', () => {
-        const email = emailInput.value.trim();
-        const password = passwordInput.value;
-        if (!isValidEmail(email)) return showError("Введите корректный Email.");
-        const passCheck = isStrongPassword(password);
-        if (!passCheck.valid) return showError(passCheck.msg);
+        const formatProviderName = (providerId) => providerLabels[providerId] || providerId || "Неизвестно";
 
-        hideMessages(); setLoading(true);
-        createUserWithEmailAndPassword(auth, email, password)
-            .then(() => showSuccess("Аккаунт создан и выполнен вход!"))
-            .catch((error) => {
-                let msg = "Ошибка регистрации: ";
-                if (error.code === 'auth/email-already-in-use') msg += "Этот email уже занят.";
-                else if (error.code === 'auth/weak-password') msg += "Слишком слабый пароль.";
-                else msg += error.message;
-                showError(msg);
-            })
-            .finally(() => setLoading(false));
-    });
+        const showError = (text) => {
+            errorMsg.textContent = text;
+            errorMsg.style.display = "block";
+            successMsg.style.display = "none";
+        };
 
-    // --- GOOGLE ---
-    googleBtn.addEventListener('click', () => {
-        hideMessages(); setLoading(true);
-        signInWithPopup(auth, new GoogleAuthProvider())
-            .then((result) => {
-                if (pendingCredential) {
-                    return linkWithCredential(result.user, pendingCredential)
-                        .then(() => { pendingCredential = null; showSuccess("Аккаунты связаны!"); })
-                        .catch((error) => showError("Ошибка при связывании: " + error.message));
-                }
-            })
-            .catch((error) => showError("Ошибка входа: " + error.message))
-            .finally(() => setLoading(false));
-    });
+        const showSuccess = (text) => {
+            successMsg.textContent = text;
+            successMsg.style.display = "block";
+            errorMsg.style.display = "none";
+        };
 
-    // --- GITHUB ---
-    githubBtn.addEventListener('click', () => {
-        hideMessages(); setLoading(true);
-        signInWithPopup(auth, new GithubAuthProvider())
-            .then((result) => {
-                if (pendingCredential) {
-                    return linkWithCredential(result.user, pendingCredential)
-                        .then(() => { pendingCredential = null; showSuccess("Аккаунты связаны!"); })
-                        .catch((err) => showError("Ошибка при связывании: " + err.message));
-                }
-            })
-            .catch((error) => {
-                if (error.code === 'auth/account-exists-with-different-credential') {
-                    pendingCredential = GithubAuthProvider.credentialFromError(error);
-                    showError(`Email ${error.customData.email} уже используется. Нажмите "Войти через Google", чтобы связать.`);
+        const hideAlerts = () => {
+            errorMsg.style.display = "none";
+            successMsg.style.display = "none";
+        };
+
+        const setLoading = (loading) => {
+            loader.style.display = loading ? "block" : "none";
+            emailSubmitBtn.disabled = loading;
+            githubBtn.disabled = loading;
+            googleBtn.disabled = loading;
+            logoutBtn.disabled = loading;
+            saveNoteBtn.disabled = loading;
+        };
+
+        const setAuthMode = (register) => {
+            isRegisterMode = register;
+            tabLogin.classList.toggle("active", !register);
+            tabRegister.classList.toggle("active", register);
+            passwordInput.autocomplete = register ? "new-password" : "current-password";
+            emailSubmitBtn.textContent = register ? "Создать аккаунт" : "Войти по почте";
+            hideAlerts();
+        };
+
+        // --- ПОДПИСКА НА REALTIME DATABASE ---
+        const subscribeToUserNote = (uid) => {
+            if (unsubscribeDb) {
+                unsubscribeDb();
+                unsubscribeDb = null;
+            }
+        
+            // Создаем ссылку на узел 'notes/{uid}' в вашей базе
+            const noteRef = ref(db, `notes/${uid}`);
+            dbValue.textContent = "Загрузка...";
+        
+            unsubscribeDb = onValue(noteRef, (snapshot) => {
+                const data = snapshot.val();
+                if (data && data.text) {
+                    dbValue.textContent = data.text;
+                    if (!noteInput.value) {
+                        noteInput.value = data.text;
+                    }
                 } else {
-                    showError("Ошибка входа: " + error.message);
+                    dbValue.textContent = "Пока записей нет";
                 }
-            })
-            .finally(() => setLoading(false));
-    });
+            }, (error) => {
+                dbValue.textContent = "Ошибка чтения из Realtime Database";
+                showError("Ошибка чтения: " + error.message);
+            });
+        };
 
-    // --- ВЫХОД ---
-    document.getElementById('logoutBtn').addEventListener('click', () => {
-        signOut(auth).catch((e) => showError("Ошибка выхода: " + e.message));
-    });
-</script>
+        tabLogin.addEventListener("click", () => setAuthMode(false));
+        tabRegister.addEventListener("click", () => setAuthMode(true));
+
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                currentUserId = user.uid;
+                loginSection.style.display = "none";
+                profileSection.style.display = "block";
+
+                userName.textContent = user.displayName || (user.email ? user.email.split("@")[0] : "Пользователь");
+                userEmail.textContent = user.email || "Email не указан";
+                userAvatar.src = user.photoURL || "https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp&f=y";
+
+                const primaryProviderId = user.providerData[0]?.providerId || "password";
+                authMethodBadge.textContent = formatProviderName(primaryProviderId);
+
+                linkedProviders.innerHTML = "";
+                const ids = user.providerData.map((p) => p.providerId);
+                (ids.length ? ids : [primaryProviderId]).forEach((id) => {
+                    const chip = document.createElement("span");
+                    chip.className = "provider-chip";
+                    chip.textContent = formatProviderName(id);
+                    linkedProviders.appendChild(chip);
+                });
+
+                subscribeToUserNote(user.uid);
+            } else {
+                currentUserId = null;
+                if (unsubscribeDb) {
+                    unsubscribeDb();
+                    unsubscribeDb = null;
+                }
+                noteInput.value = "";
+                dbValue.textContent = "—";
+                profileSection.style.display = "none";
+                loginSection.style.display = "block";
+            }
+        });
+
+        // --- СОХРАНЕНИЕ В БАЗУ ---
+        dbForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            hideAlerts();
+
+            if (!currentUserId) {
+                showError("Сначала выполните вход в аккаунт.");
+                return;
+            }
+
+            setLoading(true);
+            try {
+                const text = noteInput.value.trim();
+                // Сохраняем по пути notes/{uid}
+                await set(ref(db, `notes/${currentUserId}`), {
+                    text,
+                    updatedAt: new Date().toISOString()
+                });
+                showSuccess("Данные успешно сохранены в Realtime Database.");
+            } catch (error) {
+                showError("Ошибка записи в базу: " + error.message);
+            } finally {
+                setLoading(false);
+            }
+        });
+
+        emailForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            hideAlerts();
+            setLoading(true);
+
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+
+            try {
+                if (isRegisterMode) {
+                    await createUserWithEmailAndPassword(auth, email, password);
+                    showSuccess("Аккаунт по почте успешно создан.");
+                } else {
+                    await signInWithEmailAndPassword(auth, email, password);
+                    showSuccess("Вход по почте выполнен.");
+                }
+                emailForm.reset();
+            } catch (error) {
+                showError("Ошибка почты: " + error.message);
+            } finally {
+                setLoading(false);
+            }
+        });
+
+        githubBtn.addEventListener("click", async () => {
+            hideAlerts();
+            setLoading(true);
+
+            const provider = new GithubAuthProvider();
+            try {
+                await signInWithPopup(auth, provider);
+                showSuccess("Вход через GitHub выполнен.");
+            } catch (error) {
+                if (error.code === "auth/account-exists-with-different-credential") {
+                    const email = error.customData?.email || "этот email";
+                    showError(`Аккаунт с почтой ${email} уже зарегистрирован другим способом.`);
+                } else {
+                    showError("Ошибка GitHub: " + error.message);
+                }
+            } finally {
+                setLoading(false);
+            }
+        });
+
+        googleBtn.addEventListener("click", async () => {
+            hideAlerts();
+            setLoading(true);
+
+            const provider = new GoogleAuthProvider();
+            try {
+                await signInWithPopup(auth, provider);
+                showSuccess("Вход через Google выполнен.");
+            } catch (error) {
+                showError("Ошибка Google: " + error.message);
+            } finally {
+                setLoading(false);
+            }
+        });
+
+        logoutBtn.addEventListener("click", async () => {
+            hideAlerts();
+            setLoading(true);
+            try {
+                await signOut(auth);
+            } catch (error) {
+                showError("Ошибка выхода: " + error.message);
+            } finally {
+                setLoading(false);
+            }
+        });
+    </script>
 </body>
 </html>
