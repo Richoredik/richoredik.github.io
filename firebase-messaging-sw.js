@@ -13,6 +13,7 @@ firebase.initializeApp({
 
 const messaging = firebase.messaging();
 
+// Только серверные push (background). Никаких локальных new Notification().
 messaging.onBackgroundMessage((payload) => {
   const title = payload.notification?.title || 'Новое уведомление';
   const options = {
@@ -20,6 +21,7 @@ messaging.onBackgroundMessage((payload) => {
     icon: '/favicon.ico',
     data: payload.data || {},
   };
+  // Это отображение именно серверного push, пришедшего через FCM
   self.registration.showNotification(title, options);
 });
 
