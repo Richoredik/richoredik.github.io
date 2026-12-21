@@ -24,335 +24,124 @@
             --google-hover: #d33828;
         }
 
-        .btn-google {
-            background: var(--google);
-            color: #ffffff;
-            margin-top: 10px;
-        }
+        .btn-google { background: var(--google); color: #ffffff; margin-top: 10px; }
+        .btn-google:hover:not(:disabled) { background: var(--google-hover); }
 
-        .btn-google:hover:not(:disabled) {
-            background: var(--google-hover);
-        }
-
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
             font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
             color: var(--text-main);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 20px;
+            display: flex; justify-content: center; align-items: center;
+            min-height: 100vh; margin: 0; padding: 20px;
         }
 
         .card {
-            background: var(--card-bg);
-            border-radius: 18px;
-            padding: 32px;
-            width: 100%;
-            max-width: 440px;
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+            background: var(--card-bg); border-radius: 18px; padding: 32px;
+            width: 100%; max-width: 440px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
         }
 
-        .title {
-            margin: 0 0 6px;
-            font-size: 24px;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-        }
-
-        .subtitle {
-            margin: 0 0 24px;
-            font-size: 14px;
-            color: var(--text-muted);
-        }
+        .title { margin: 0 0 6px; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+        .subtitle { margin: 0 0 24px; font-size: 14px; color: var(--text-muted); }
 
         .mode-switch {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6px;
-            background: #f1f5f9;
-            padding: 4px;
-            border-radius: 10px;
-            margin-bottom: 20px;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+            background: #f1f5f9; padding: 4px; border-radius: 10px; margin-bottom: 20px;
         }
-
         .mode-btn {
-            border: none;
-            background: transparent;
-            padding: 8px 12px;
-            border-radius: 7px;
-            font-size: 14px;
-            font-weight: 600;
-            color: var(--text-muted);
-            cursor: pointer;
+            border: none; background: transparent; padding: 8px 12px; border-radius: 7px;
+            font-size: 14px; font-weight: 600; color: var(--text-muted); cursor: pointer;
             transition: all 0.15s ease;
         }
+        .mode-btn.active { background: var(--card-bg); color: var(--text-main); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08); }
 
-        .mode-btn.active {
-            background: var(--card-bg);
-            color: var(--text-main);
-            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
-        }
-
-        .field {
-            margin-bottom: 14px;
-            text-align: left;
-        }
-
-        .field label {
-            display: block;
-            font-size: 13px;
-            font-weight: 600;
-            margin-bottom: 6px;
-            color: #334155;
-        }
-
-        .field input,
-        .field textarea {
-            width: 100%;
-            padding: 11px 13px;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            font-size: 15px;
-            font-family: inherit;
-            outline: none;
+        .field { margin-bottom: 14px; text-align: left; }
+        .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #334155; }
+        .field input, .field textarea {
+            width: 100%; padding: 11px 13px; border: 1px solid var(--border);
+            border-radius: 10px; font-size: 15px; font-family: inherit; outline: none;
             transition: border-color 0.15s, box-shadow 0.15s;
         }
-
-        .field textarea {
-            min-height: 84px;
-            resize: vertical;
-        }
-
-        .field input:focus,
-        .field textarea:focus {
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+        .field textarea { min-height: 84px; resize: vertical; }
+        .field input:focus, .field textarea:focus {
+            border-color: var(--accent); box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
         }
 
         .btn {
-            width: 100%;
-            padding: 12px 16px;
-            border: none;
-            border-radius: 10px;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
+            width: 100%; padding: 12px 16px; border: none; border-radius: 10px;
+            font-size: 15px; font-weight: 600; cursor: pointer; display: flex;
+            align-items: center; justify-content: center; gap: 8px;
             transition: background-color 0.15s, transform 0.1s;
         }
-
-        .btn:active {
-            transform: scale(0.99);
-        }
-
-        .btn:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
-
-        .btn-primary {
-            background: var(--accent);
-            color: #ffffff;
-        }
-
-        .btn-primary:hover:not(:disabled) {
-            background: var(--accent-hover);
-        }
+        .btn:active { transform: scale(0.99); }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+        .btn-primary { background: var(--accent); color: #ffffff; }
+        .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
 
         .divider {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin: 18px 0;
-            color: var(--text-muted);
-            font-size: 12px;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
+            display: flex; align-items: center; gap: 12px; margin: 18px 0;
+            color: var(--text-muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em;
         }
+        .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
 
-        .divider::before,
-        .divider::after {
-            content: "";
-            flex: 1;
-            height: 1px;
-            background: var(--border);
-        }
+        .btn-github { background: var(--github); color: #ffffff; }
+        .btn-github:hover:not(:disabled) { background: var(--github-hover); }
 
-        .btn-github {
-            background: var(--github);
-            color: #ffffff;
-        }
+        #profile-section { display: none; }
 
-        .btn-github:hover:not(:disabled) {
-            background: var(--github-hover);
-        }
-
-        #profile-section {
-            display: none;
-        }
-
-        .profile-header {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            margin-bottom: 18px;
-        }
-
+        .profile-header { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
         .avatar {
-            width: 64px;
-            height: 64px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid var(--accent);
-            flex-shrink: 0;
+            width: 64px; height: 64px; border-radius: 50%; object-fit: cover;
+            border: 2px solid var(--accent); flex-shrink: 0;
         }
-
-        .user-name {
-            margin: 0 0 4px;
-            font-size: 18px;
-            font-weight: 700;
-        }
-
-        .user-email {
-            margin: 0;
-            font-size: 13px;
-            color: var(--text-muted);
-            word-break: break-all;
-        }
+        .user-name { margin: 0 0 4px; font-size: 18px; font-weight: 700; }
+        .user-email { margin: 0; font-size: 13px; color: var(--text-muted); word-break: break-all; }
 
         .auth-meta {
-            background: #f8fafc;
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 14px;
-            margin-bottom: 18px;
-            font-size: 13px;
+            background: #f8fafc; border: 1px solid var(--border); border-radius: 12px;
+            padding: 14px; margin-bottom: 18px; font-size: 13px;
         }
-
-        .auth-meta-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            padding: 6px 0;
-        }
-
-        .auth-meta-row + .auth-meta-row {
-            border-top: 1px dashed var(--border);
-        }
-
-        .meta-label {
-            color: var(--text-muted);
-        }
-
+        .auth-meta-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 0; }
+        .auth-meta-row + .auth-meta-row { border-top: 1px dashed var(--border); }
+        .meta-label { color: var(--text-muted); }
         .badge {
-            display: inline-flex;
-            align-items: center;
-            padding: 4px 10px;
-            border-radius: 999px;
-            font-size: 12px;
-            font-weight: 600;
-            background: #ccfbf1;
-            color: #0f766e;
+            display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px;
+            font-size: 12px; font-weight: 600; background: #ccfbf1; color: #0f766e;
         }
-
-        .providers-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            justify-content: flex-end;
-        }
-
+        .providers-list { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
         .provider-chip {
-            font-size: 12px;
-            font-weight: 500;
-            padding: 3px 8px;
-            border-radius: 6px;
-            background: #e2e8f0;
-            color: #1e293b;
+            font-size: 12px; font-weight: 500; padding: 3px 8px; border-radius: 6px;
+            background: #e2e8f0; color: #1e293b;
         }
 
         .db-box {
-            background: #f8fafc;
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 14px;
-            margin-bottom: 14px;
+            background: #f8fafc; border: 1px solid var(--border); border-radius: 12px;
+            padding: 14px; margin-bottom: 14px;
         }
-
-        .db-box-title {
-            margin: 0 0 10px;
-            font-size: 15px;
-            font-weight: 700;
-        }
-
+        .db-box-title { margin: 0 0 10px; font-size: 15px; font-weight: 700; }
         .db-output {
-            margin-top: 12px;
-            padding: 10px 12px;
-            background: #ffffff;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            font-size: 13px;
-            color: #0f172a;
-            white-space: pre-wrap;
-            word-break: break-word;
+            margin-top: 12px; padding: 10px 12px; background: #ffffff;
+            border: 1px solid var(--border); border-radius: 8px; font-size: 13px;
+            color: #0f172a; white-space: pre-wrap; word-break: break-word;
         }
 
-        .btn-logout {
-            background: #f1f5f9;
-            color: #0f172a;
-            border: 1px solid var(--border);
-        }
-
-        .btn-logout:hover:not(:disabled) {
-            background: #e2e8f0;
-        }
+        .btn-logout { background: #f1f5f9; color: #0f172a; border: 1px solid var(--border); }
+        .btn-logout:hover:not(:disabled) { background: #e2e8f0; }
 
         .alert {
-            display: none;
-            margin-top: 14px;
-            padding: 11px 13px;
-            border-radius: 10px;
-            font-size: 13px;
-            line-height: 1.45;
+            display: none; margin-top: 14px; padding: 11px 13px;
+            border-radius: 10px; font-size: 13px; line-height: 1.45;
         }
-
-        .alert-error {
-            background: var(--danger-bg);
-            color: var(--danger);
-            border: 1px solid #fecaca;
-        }
-
-        .alert-success {
-            background: var(--success-bg);
-            color: var(--success);
-            border: 1px solid #a7f3d0;
-        }
+        .alert-error { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; }
+        .alert-success { background: var(--success-bg); color: var(--success); border: 1px solid #a7f3d0; }
 
         .loader {
-            display: none;
-            width: 22px;
-            height: 22px;
-            border: 3px solid #e2e8f0;
-            border-top-color: var(--accent);
-            border-radius: 50%;
-            animation: spin 0.8s linear infinite;
-            margin: 14px auto 0;
+            display: none; width: 22px; height: 22px; border: 3px solid #e2e8f0;
+            border-top-color: var(--accent); border-radius: 50%;
+            animation: spin 0.8s linear infinite; margin: 14px auto 0;
         }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
+        @keyframes spin { to { transform: rotate(360deg); } }
     </style>
 </head>
 <body>
@@ -370,11 +159,11 @@
             <form id="emailForm">
                 <div class="field">
                     <label for="emailInput">Электронная почта</label>
-                    <input id="emailInput" type="email" placeholder="name@example.com" required="" autocomplete="email">
+                    <input id="emailInput" type="email" placeholder="name@example.com" required autocomplete="email">
                 </div>
                 <div class="field">
                     <label for="passwordInput">Пароль</label>
-                    <input id="passwordInput" type="password" placeholder="Минимум 6 символов" minlength="6" required="" autocomplete="current-password">
+                    <input id="passwordInput" type="password" placeholder="Минимум 6 символов" minlength="6" required autocomplete="current-password">
                 </div>
                 <button id="emailSubmitBtn" class="btn btn-primary" type="submit">Войти по почте</button>
             </form>
@@ -442,16 +231,19 @@
             onAuthStateChanged,
             signOut
         } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-        
-        // ИМПОРТИРУЕМ REALTIME DATABASE
         import {
             getDatabase,
             ref,
             set,
-            onValue
+            onValue,
+            remove
         } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+        import {
+            getMessaging,
+            getToken,
+            onMessage
+        } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-messaging.js";
 
-        // ВАШ КОНФИГ (planning-with-ai-513dc)
         const firebaseConfig = {
             apiKey: "AIzaSyCsUXVS75BPrKnxSguiZoGs0NIhPGY9WOo",
             authDomain: "planning-with-ai-513dc.firebaseapp.com",
@@ -462,9 +254,14 @@
             appId: "1:498049262142:web:47164b6538522edc16e76f"
         };
 
+        // 🔑 ВСТАВЬ СЮДА VAPID-КЛЮЧ
+        // Firebase Console → Project settings → Cloud Messaging → Web Push certificates → Generate key pair
+        const VAPID_KEY = "ВСТАВЬ_СЮДА_VAPID_KEY";
+
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
-        const db = getDatabase(app); // Инициализируем базу
+        const db = getDatabase(app);
+        const messaging = getMessaging(app);
 
         const loginSection = document.getElementById("login-section");
         const profileSection = document.getElementById("profile-section");
@@ -502,7 +299,6 @@
             "github.com": "GitHub",
             "google.com": "Google"
         };
-
         const formatProviderName = (providerId) => providerLabels[providerId] || providerId || "Неизвестно";
 
         const showError = (text) => {
@@ -510,18 +306,15 @@
             errorMsg.style.display = "block";
             successMsg.style.display = "none";
         };
-
         const showSuccess = (text) => {
             successMsg.textContent = text;
             successMsg.style.display = "block";
             errorMsg.style.display = "none";
         };
-
         const hideAlerts = () => {
             errorMsg.style.display = "none";
             successMsg.style.display = "none";
         };
-
         const setLoading = (loading) => {
             loader.style.display = loading ? "block" : "none";
             emailSubmitBtn.disabled = loading;
@@ -540,24 +333,81 @@
             hideAlerts();
         };
 
-        // --- ПОДПИСКА НА REALTIME DATABASE ---
+        // ===== SERVICE WORKER (нужен для серверных push) =====
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/firebase-messaging-sw.js')
+                .then((reg) => console.log('SW registered:', reg.scope))
+                .catch((err) => console.error('SW error:', err));
+        }
+
+        // ===== ПОДКЛЮЧЕНИЕ PUSH ПОСЛЕ ВХОДА =====
+        const setupPushForUser = async (uid) => {
+            try {
+                if (!('Notification' in window) || !('serviceWorker' in navigator)) {
+                    console.warn('Push не поддерживается этим браузером');
+                    return;
+                }
+
+                const permission = await Notification.requestPermission();
+                if (permission !== 'granted') {
+                    console.warn('Пользователь запретил уведомления');
+                    return;
+                }
+
+                if (!VAPID_KEY || VAPID_KEY.startsWith('ВСТАВЬ')) {
+                    console.warn('VAPID_KEY не задан — push не будет работать');
+                    return;
+                }
+
+                const token = await getToken(messaging, { vapidKey: VAPID_KEY });
+                if (!token) {
+                    console.warn('FCM-токен не получен');
+                    return;
+                }
+
+                console.log('FCM TOKEN:', token);
+
+                // Сохраняем токен в БД, чтобы сервер мог отправлять push
+                await set(ref(db, `tokens/${uid}`), {
+                    fcm: token,
+                    updatedAt: new Date().toISOString()
+                });
+
+                showSuccess('Push-уведомления подключены.');
+            } catch (e) {
+                console.error('Ошибка подключения push:', e);
+                showError('Не удалось подключить уведомления: ' + (e.message || e));
+            }
+        };
+
+        // Foreground-сообщения (вкладка открыта) — показываем через Service Worker,
+        // чтобы это было системное уведомление, а не локальный alert/div
+        onMessage(messaging, async (payload) => {
+            console.log('Foreground message:', payload);
+            const title = payload.notification?.title || 'Новое уведомление';
+            const options = {
+                body: payload.notification?.body || '',
+                icon: '/favicon.ico',
+                data: payload.data || {},
+            };
+            const reg = await navigator.serviceWorker.getRegistration();
+            if (reg) reg.showNotification(title, options);
+        });
+
+        // ===== REALTIME DATABASE =====
         const subscribeToUserNote = (uid) => {
             if (unsubscribeDb) {
                 unsubscribeDb();
                 unsubscribeDb = null;
             }
-        
-            // Создаем ссылку на узел 'notes/{uid}' в вашей базе
             const noteRef = ref(db, `notes/${uid}`);
             dbValue.textContent = "Загрузка...";
-        
+
             unsubscribeDb = onValue(noteRef, (snapshot) => {
                 const data = snapshot.val();
                 if (data && data.text) {
                     dbValue.textContent = data.text;
-                    if (!noteInput.value) {
-                        noteInput.value = data.text;
-                    }
+                    if (!noteInput.value) noteInput.value = data.text;
                 } else {
                     dbValue.textContent = "Пока записей нет";
                 }
@@ -593,6 +443,9 @@
                 });
 
                 subscribeToUserNote(user.uid);
+
+                // Подключаем push ТОЛЬКО после входа
+                setupPushForUser(user.uid);
             } else {
                 currentUserId = null;
                 if (unsubscribeDb) {
@@ -606,20 +459,17 @@
             }
         });
 
-        // --- СОХРАНЕНИЕ В БАЗУ ---
+        // ===== СОХРАНЕНИЕ В БАЗУ =====
         dbForm.addEventListener("submit", async (e) => {
             e.preventDefault();
             hideAlerts();
-
             if (!currentUserId) {
                 showError("Сначала выполните вход в аккаунт.");
                 return;
             }
-
             setLoading(true);
             try {
                 const text = noteInput.value.trim();
-                // Сохраняем по пути notes/{uid}
                 await set(ref(db, `notes/${currentUserId}`), {
                     text,
                     updatedAt: new Date().toISOString()
@@ -636,10 +486,8 @@
             e.preventDefault();
             hideAlerts();
             setLoading(true);
-
             const email = emailInput.value.trim();
             const password = passwordInput.value;
-
             try {
                 if (isRegisterMode) {
                     await createUserWithEmailAndPassword(auth, email, password);
@@ -659,7 +507,6 @@
         githubBtn.addEventListener("click", async () => {
             hideAlerts();
             setLoading(true);
-
             const provider = new GithubAuthProvider();
             try {
                 await signInWithPopup(auth, provider);
@@ -679,7 +526,6 @@
         googleBtn.addEventListener("click", async () => {
             hideAlerts();
             setLoading(true);
-
             const provider = new GoogleAuthProvider();
             try {
                 await signInWithPopup(auth, provider);
@@ -695,6 +541,10 @@
             hideAlerts();
             setLoading(true);
             try {
+                // Удаляем токен из БД, чтобы не слать push вышедшему пользователю
+                if (currentUserId) {
+                    await remove(ref(db, `tokens/${currentUserId}`)).catch(() => {});
+                }
                 await signOut(auth);
             } catch (error) {
                 showError("Ошибка выхода: " + error.message);
