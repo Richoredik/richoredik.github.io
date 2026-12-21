@@ -379,8 +379,7 @@
             }
         };
 
-        // Foreground-сообщения (вкладка открыта) — показываем через Service Worker,
-        // чтобы это было системное уведомление, а не локальный alert/div
+        // Foreground-сообщения (вкладка открыта) — показываем через Service Worker
         onMessage(messaging, async (payload) => {
             console.log('Foreground message:', payload);
             const title = payload.notification?.title || 'Новое уведомление';
@@ -445,6 +444,21 @@
 
                 // Подключаем push ТОЛЬКО после входа
                 setupPushForUser(user.uid);
+
+                // Системное уведомление при входе (через Service Worker)
+                (async () => {
+                    try {
+                        const reg = await navigator.serviceWorker.getRegistration();
+                        if (reg) {
+                            reg.showNotification('Вы вошли в аккаунт', {
+                                body: `Добро пожаловать, ${user.displayName || user.email || 'пользователь'}!`,
+                                icon: '/favicon.ico',
+                            });
+                        }
+                    } catch (e) {
+                        console.warn('Не удалось показать уведомление:', e);
+                    }
+                })();
             } else {
                 currentUserId = null;
                 if (unsubscribeDb) {
@@ -540,7 +554,6 @@
             hideAlerts();
             setLoading(true);
             try {
-                // Удаляем токен из БД, чтобы не слать push вышедшему пользователю
                 if (currentUserId) {
                     await remove(ref(db, `tokens/${currentUserId}`)).catch(() => {});
                 }
